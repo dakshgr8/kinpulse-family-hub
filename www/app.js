@@ -337,6 +337,15 @@ class KinPulseApp {
 
         <!-- Action Controls -->
         <div class="flex items-center gap-2">
+          <a 
+            href="./kinpulse-v2.4.apk"
+            download="kinpulse-v2.4.apk"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all cursor-pointer bg-emerald-600 text-white hover:bg-emerald-700 shadow-md shadow-emerald-600/20"
+            title="Download Native Android APK">
+            <i data-lucide="smartphone" class="w-4 h-4 text-white"></i>
+            <span>Get APK</span>
+          </a>
+
           <button 
             id="toggle-elder-mode-btn"
             onclick="window.app.toggleElderMode()"
