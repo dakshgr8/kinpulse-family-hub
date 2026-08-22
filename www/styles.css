@@ -1,0 +1,163 @@
+/* KinPulse Core Stylesheet */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --primary-rose: #e11d48;
+  --primary-rose-hover: #be123c;
+  --primary-rose-light: #ffe4e6;
+  --secondary-blue: #2563eb;
+  --accent-amber: #f59e0b;
+  --accent-emerald: #10b981;
+  --bg-slate: #f8fafc;
+  --card-slate: #ffffff;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --border-subtle: #e2e8f0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #f8fafc;
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Glassmorphism & Cards */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.glass-card-hover {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.glass-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -10px rgba(225, 29, 72, 0.12);
+  border-color: #fecdd3;
+}
+
+/* Pulse Glow Animation */
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(225, 29, 72, 0);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2s infinite cubic-bezier(0.4, 0, 0.6, 1);
+}
+
+@keyframes sirenFlash {
+  0%, 100% {
+    background-color: #ef4444;
+  }
+  50% {
+    background-color: #b91c1c;
+  }
+}
+
+.animate-siren {
+  animation: sirenFlash 0.8s infinite ease-in-out;
+}
+
+/* Audio Waveform Bars */
+.wave-bar {
+  display: inline-block;
+  width: 3px;
+  height: 12px;
+  background-color: #e11d48;
+  border-radius: 9999px;
+  animation: waveAnimation 1.2s infinite ease-in-out;
+}
+.wave-bar:nth-child(2) { animation-delay: 0.15s; }
+.wave-bar:nth-child(3) { animation-delay: 0.3s; }
+.wave-bar:nth-child(4) { animation-delay: 0.45s; }
+.wave-bar:nth-child(5) { animation-delay: 0.6s; }
+
+@keyframes waveAnimation {
+  0%, 100% { height: 6px; }
+  50% { height: 22px; }
+}
+
+/* Simulated Map Grid */
+.map-grid {
+  background-color: #e2e8f0;
+  background-image: 
+    radial-gradient(#cbd5e1 1.5px, transparent 1.5px),
+    radial-gradient(#e2e8f0 1.5px, #f1f5f9 1.5px);
+  background-size: 30px 30px;
+  background-position: 0 0, 15px 15px;
+}
+
+/* Smart Fridge / Hub Display Mode */
+.fridge-mode {
+  background: #0f172a !important;
+  color: #f8fafc !important;
+}
+.fridge-mode .glass-panel {
+  background: rgba(30, 41, 59, 0.95) !important;
+  border-color: rgba(51, 65, 85, 0.8) !important;
+  color: #f8fafc !important;
+}
+.fridge-mode .text-slate-800,
+.fridge-mode .text-slate-900 {
+  color: #f1f5f9 !important;
+}
+.fridge-mode .text-slate-600,
+.fridge-mode .text-slate-500 {
+  color: #94a3b8 !important;
+}
+.fridge-mode .bg-white {
+  background: #1e293b !important;
+  color: #f8fafc !important;
+}
+.fridge-mode .bg-slate-50,
+.fridge-mode .bg-slate-100 {
+  background: #334155 !important;
+}
+.fridge-mode .border-slate-100,
+.fridge-mode .border-slate-200 {
+  border-color: #334155 !important;
+}
+
+/* Elder Accessibility Mode */
+.elder-mode {
+  font-size: 1.18rem !important;
+  line-height: 1.6 !important;
+}
+.elder-mode button,
+.elder-mode input,
+.elder-mode select {
+  min-height: 54px !important;
+  font-size: 1.15rem !important;
+}
+.elder-mode .elder-large-text {
+  font-size: 1.45rem !important;
+  font-weight: 700 !important;
+}
+.elder-mode .elder-badge {
+  font-size: 1.05rem !important;
+  padding: 8px 16px !important;
+}

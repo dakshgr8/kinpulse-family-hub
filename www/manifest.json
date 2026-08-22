@@ -1,0 +1,25 @@
+{
+  "name": "KinPulse — Generational Family Hub",
+  "short_name": "KinPulse",
+  "description": "Where every generation stays close, safe, and synced.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0f172a",
+  "theme_color": "#e11d48",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["social", "family", "productivity", "lifestyle"]
+}
